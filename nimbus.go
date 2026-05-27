@@ -14,8 +14,10 @@ package nimbus
 import (
 	"context"
 	"fmt"
+	"sync"
 
 	"golang.org/x/oauth2"
+	monitoring "google.golang.org/api/monitoring/v3"
 	"google.golang.org/api/option"
 	"google.golang.org/api/sqladmin/v1"
 )
@@ -26,6 +28,9 @@ type Client struct {
 	project string
 	ts      oauth2.TokenSource
 	sql     *sqladmin.Service
+
+	mu  sync.Mutex
+	mon *monitoring.Service // lazily created (Cloud Monitoring, for metrics)
 }
 
 type config struct {
