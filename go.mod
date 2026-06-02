@@ -1,6 +1,6 @@
 module github.com/pleme-io/nimbus
 
-go 1.25.9
+go 1.25
 
 require (
 	golang.org/x/oauth2 v0.36.0
